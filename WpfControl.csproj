@@ -18,6 +18,7 @@
   <Import Project="WpfHelper\WpfHelper.props" />
   <Import Project="Editor\BinaryEditor\Targets.props" />
   <Import Project="Editor\MatrixEditor\Targets.props" />
+  <Import Project="Editor\TreeMatrixGrid\Targets.props" />
   <Import Project="Sample\SampleControl\Targets.props" />
   <Import Project="Utils\ProgressBar\Targets.props" />
 
