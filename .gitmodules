@@ -4,6 +4,9 @@
 [submodule "Editor/MatrixEditor"]
 	path = Editor/MatrixEditor
 	url  = ../wpfucMatrixEditor.git
+[submodule "Editor/TreeMatrixGrid"]
+	path = Editor/TreeMatrixGrid
+	url  = ../wpfucTreeMatrixGrid.git
 [submodule "Sample/SampleControl"]
 	path = Sample/SampleControl
 	url  = ../wpfucSampleControl.git
