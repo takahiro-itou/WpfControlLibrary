@@ -8,7 +8,9 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
+    <!--
     <BaseIntermediateOutputPath>$(OBJ_BASE_DIR)\</BaseIntermediateOutputPath>
+    -->
     <!--
     <MSBuildProjectExtensionsPath>$(OBJ_BASE_DIR)\</MSBuildProjectExtensionsPath>
     -->
