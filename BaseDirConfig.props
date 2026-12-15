@@ -3,6 +3,9 @@
 
   <PropertyGroup Condition="'$(_BuildTopDir)' == ''">
     <_BuildTopDir>$(SolutionDir)</_BuildTopDir>
+    <_ObjBaseDir>$(SolutionDir)Objs\$(MSBuildProjectName)</_ObjBaseDir>
+    <_BinBaseDir>$(SolutionDir)Bin</_BinBaseDir>
+    <_LibBaseDir>$(SolutionDir)Libs</_LibBaseDir>
   </PropertyGroup>
 
   <PropertyGroup>
