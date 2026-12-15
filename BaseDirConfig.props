@@ -15,12 +15,10 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
-    <!--
-    <BaseIntermediateOutputPath>$(OBJ_BASE_DIR)\</BaseIntermediateOutputPath>
-    -->
-    <!--
-    <MSBuildProjectExtensionsPath>$(OBJ_BASE_DIR)\</MSBuildProjectExtensionsPath>
-    -->
+    <BaseIntermediateOutputPath
+    >$(_ObjBaseDir)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath
+    >$(_ObjBaseDir)\</MSBuildProjectExtensionsPath>
   </PropertyGroup>
 
 </Project>
