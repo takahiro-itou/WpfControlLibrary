@@ -7,7 +7,7 @@
   <Import Project="$(_ParentProps)" Condition="Exists('$(_ParentProps)')" />
 
   <ImportGroup Label="PropertySheets">
-    <Import Project="Props\BaseDirConfig.props" />
+    <Import Project="BaseDirConfig.props" />
   </ImportGroup>
 
 </Project>
