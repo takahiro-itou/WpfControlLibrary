@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <_ParentProps>$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))</_ParentProps>
+  </PropertyGroup>
+  <Import Project="$(_ParentProps)" Condition="Exists('$(_ParentProps)')" />
+
+  <ImportGroup Label="PropertySheets">
+    <Import Project="BaseDirConfig.props" />
+  </ImportGroup>
+
+</Project>
