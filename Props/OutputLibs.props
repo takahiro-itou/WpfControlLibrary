@@ -7,17 +7,17 @@
   -->
 
   <PropertyGroup>
-    <CONFIG_NAME>$(Platform)-$(Configuration)</CONFIG_NAME>
-    <OUTDIR_CONFIG>$(CONFIG_NAME)\$(TargetFramework)</OUTDIR_CONFIG>
+    <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
+    <_OutDirConfig>$(_ConfigName)\$(TargetFramework)</_OutDirConfig>
   </PropertyGroup>
 
   <!--  NET プロジェクト (C#, VB.NET) の設定  -->
   <PropertyGroup>
-    <IntDir>$(OBJ_BASE_DIR)\$(CONFIG_NAME)</IntDir>
+    <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
     <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
     <_IntermediateOutputPath>$(IntermediateOutputPath)</_IntermediateOutputPath>
 
-    <OutDir>$(LIB_BASE_DIR)\$(OUTDIR_CONFIG)\$(MSBuildProjectName)\</OutDir>
+    <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(MSBuildProjectName)\</OutDir>
   </PropertyGroup>
 
 </Project>
