@@ -13,9 +13,9 @@
 
   <!--  NET プロジェクト (C#, VB.NET) の設定  -->
   <PropertyGroup>
-    <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
-    <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
-    <_IntermediateOutputPath>$(IntermediateOutputPath)</_IntermediateOutputPath>
+    <IntDir>$(_ObjBaseDir)\$(_ConfigName)\</IntDir>
+    <IntermediateOutputPath>$(IntDir)</IntermediateOutputPath>
+    <_IntermediateOutputPath>$(IntDir)</_IntermediateOutputPath>
 
     <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(MSBuildProjectName)\</OutDir>
   </PropertyGroup>
