@@ -8,12 +8,6 @@
     <_LibBaseDir>$(_BuildTopDir)Libs</_LibBaseDir>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <OBJ_BASE_DIR>$(_ObjBaseDir)</OBJ_BASE_DIR>
-    <BIN_BASE_DIR>$(_BinBaseDir)</BIN_BASE_DIR>
-    <LIB_BASE_DIR>$(_LibBaseDir)</LIB_BASE_DIR>
-  </PropertyGroup>
-
   <PropertyGroup Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
     <BaseIntermediateOutputPath
         Condition="'$(BaseIntermediateOutputPath)' == ''"
