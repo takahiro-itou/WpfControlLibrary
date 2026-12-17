@@ -2,10 +2,10 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
   <PropertyGroup Condition="'$(_BuildTopDir)' == ''">
-    <_BuildTopDir>$(SolutionDir)</_BuildTopDir>
-    <_ObjBaseDir>$(SolutionDir)Objs\$(MSBuildProjectName)</_ObjBaseDir>
-    <_BinBaseDir>$(SolutionDir)Bin</_BinBaseDir>
-    <_LibBaseDir>$(SolutionDir)Libs</_LibBaseDir>
+    <_BuildTopDir>$(MSBuildThisFileDirectory)</_BuildTopDir>
+    <_ObjBaseDir>$(_BuildTopDir)Objs\$(MSBuildProjectName)</_ObjBaseDir>
+    <_BinBaseDir>$(_BuildTopDir)Bin</_BinBaseDir>
+    <_LibBaseDir>$(_BuildTopDir)Libs</_LibBaseDir>
   </PropertyGroup>
 
   <PropertyGroup>
