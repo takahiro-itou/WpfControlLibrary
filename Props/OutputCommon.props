@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!--  ターゲットフレームワークの確認  -->
+  <PropertyGroup>
+    <!--  まず TargetFramework  の値をそのまま代入  -->
+    <_EffTargetFw>$(TargetFramework)</_EffTargetFw>
+
+    <!--  もし空であれば 'Native' で上書き  -->
+    <_EffTargetFw Condition="'$(_EffTargetFw)' == ''">Native</_EffTargetFw>
+  </PropertyGroup>
+
+  <!--  出力ディレクトリに付けるコンフィグ等の名前を確認  -->
+  <PropertyGroup>
+    <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
+    <_OutDirConfig>$(_ConfigName)\$(_EffTargetFw)</_OutDirConfig>
+    <_ProjOutConfig>$(_OutDirConfig)\$(_ActualProjectName)</_ProjOutConfig>
+
+    <_LibOutDir>$(_LibBaseDir)\$(_ProjOutConfig)</_LibOutDir>
+    <_AppOutDir>$(_BinBaseDir)\$(_OutDirConfig)</_AppOutDir>
+  </PropertyGroup>
+
+  <!--  NET プロジェクト (C#, VB.NET) の設定  -->
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
+    <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
+    <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
+    <_IntermediateOutputPath>$(IntDir)\</_IntermediateOutputPath>
+  </PropertyGroup>
+
+  <!--  C++/CLI ラッパー または C++ プロジェクトのの設定  -->
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
+  >
+    <IntDir>$(_ObjBaseDir)\$(_OutDirConfig)\</IntDir>
+    <OutDir>$(_LibOutDir)\</OutDir>
+  </PropertyGroup>
+
+</Project>

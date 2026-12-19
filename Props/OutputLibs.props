@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
-  <!--
-    Import in Directory.Build.props
-  <Import Project="$(MSBuildThisFileDirectory)..\BaseDirConfig.props" />
-  -->
+  <ImportGroup Label="CustomProps">
+    <Import Project="$(MSBuildThisFileDirectory)\OutputCommon.props" />
+  </ImportGroup>
 
-  <PropertyGroup>
-    <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
-    <_OutDirConfig>$(_ConfigName)\$(TargetFramework)</_OutDirConfig>
-  </PropertyGroup>
-
-  <!--  NET プロジェクト (C#, VB.NET) の設定  -->
-  <PropertyGroup>
-    <IntDir>$(_ObjBaseDir)\$(_ConfigName)\</IntDir>
-    <IntermediateOutputPath>$(IntDir)</IntermediateOutputPath>
-    <_IntermediateOutputPath>$(IntDir)</_IntermediateOutputPath>
-
-    <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(MSBuildProjectName)\</OutDir>
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
+    <OutDir>$(_LibOutDir)\</OutDir>
   </PropertyGroup>
 
 </Project>

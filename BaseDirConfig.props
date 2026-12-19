@@ -3,9 +3,19 @@
 
   <PropertyGroup Condition="'$(_BuildTopDir)' == ''">
     <_BuildTopDir>$(MSBuildThisFileDirectory)</_BuildTopDir>
-    <_ObjBaseDir>$(_BuildTopDir)Objs\$(MSBuildProjectName)</_ObjBaseDir>
     <_BinBaseDir>$(_BuildTopDir)Bin</_BinBaseDir>
     <_LibBaseDir>$(_BuildTopDir)Libs</_LibBaseDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_ActualProjectName>$(MSBuildProjectName)</_ActualProjectName>
+    <_ActualProjectName
+        Condition="$(MSBuildProjectName.EndsWith('_wpftmp'))"
+    >$([System.Text.RegularExpressions.Regex]::Replace(
+        $(MSBuildProjectName),
+        '_[a-z0-9]{8}_wpftmp$',
+        ''))</_ActualProjectName>
+    <_ObjBaseDir>$(_BuildTopDir)Objs\$(_ActualProjectName)</_ObjBaseDir>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
